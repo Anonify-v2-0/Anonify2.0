@@ -132,7 +132,7 @@ file alone (#186; README, "Run with Docker").
 - [x] ~~**A `docker compose` for the dependencies.**~~ Postgres and RustFS, with
       health checks, named volumes and automatic bucket creation.
 - [x] ~~**A container image for the app itself.**~~ A standalone Next.js build on
-      `node:22-slim` that also migrates its own database (`anonify migrate`)
+      `node:26-slim` that also migrates its own database (`anonify migrate`)
       before the app starts, and durable runs backed by
       `@workflow/world-postgres` rather than Vercel's world.
 - [x] ~~**`engines` and `packageManager`.**~~ Node 22+, pnpm 11+, enforced by

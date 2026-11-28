@@ -467,7 +467,7 @@ are fixed and unaffected.
 
 The app starts only after `migrate` exits successfully, so a fresh `up` never
 serves against a schema that has not been applied. The container image is a
-Next.js standalone build on `node:22-slim` — Debian rather than Alpine, because
+Next.js standalone build on `node:26-slim` — Debian rather than Alpine, because
 sharp, `@napi-rs/canvas` and the pdf.js renderer all ship native binaries. The
 same image migrates its own database (`docker run IMAGE migrate`) and runs the
 expiry sweep (`docker run IMAGE cleanup`); see

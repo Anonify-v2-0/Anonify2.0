@@ -79,6 +79,20 @@ const OCR_ASSETS = [
   "./node_modules/.pnpm/node-fetch@*/node_modules/node-fetch/**",
   "./node_modules/regenerator-runtime/**",
   "./node_modules/.pnpm/regenerator-runtime@*/node_modules/regenerator-runtime/**",
+
+  // The links that let tesseract.js find those packages. The globs above copy
+  // each package's real files, but under pnpm tesseract.js resolves them
+  // through symlinks beside it in its own store entry. Next 16.4 traces
+  // symlinks as entries of their own and copies only the ones it was given,
+  // so without these the standalone build has the packages and no way to
+  // reach them, and the worker dies with "Cannot find module 'bmp-js'" on the
+  // first scanned page.
+  "./node_modules/.pnpm/tesseract.js@*/node_modules/tesseract.js-core",
+  "./node_modules/.pnpm/tesseract.js@*/node_modules/is-url",
+  "./node_modules/.pnpm/tesseract.js@*/node_modules/bmp-js",
+  "./node_modules/.pnpm/tesseract.js@*/node_modules/wasm-feature-detect",
+  "./node_modules/.pnpm/tesseract.js@*/node_modules/node-fetch",
+  "./node_modules/.pnpm/tesseract.js@*/node_modules/regenerator-runtime",
 ]
 
 /**

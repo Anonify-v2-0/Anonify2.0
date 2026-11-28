@@ -12,11 +12,14 @@ FROM node:26-slim@sha256:193fe51b64e77981119c98c2002c9e32a70e2f006fb4d25068ce055
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
 # The version comes from package.json's packageManager field, so the image and a
-# developer's machine install with the same pnpm.
+# developer's machine install with the same pnpm. Node stopped bundling
+# corepack in 25, so it is installed from npm, pinned like the base image: an
+# unpinned one would let a rebuild of the same commit pick a different pnpm
+# resolver than the one CI built.
 # Prisma's migration engine links against OpenSSL, which node:*-slim omits.
 # tini is PID 1 in the image (#178): it reaps zombies and forwards signals, so
 # SIGTERM reaches node on purpose rather than by Node's own PID 1 behaviour.
-RUN apt-get update  && apt-get install -y --no-install-recommends openssl tini  && rm -rf /var/lib/apt/lists/*  && corepack enable
+RUN apt-get update  && apt-get install -y --no-install-recommends openssl tini  && rm -rf /var/lib/apt/lists/*  && npm install -g --no-audit --no-fund corepack@0.36.0  && corepack enable
 WORKDIR /app
 
 # ---- dependencies -----------------------------------------------------------
