@@ -522,16 +522,19 @@ jobs:
           licence=$(docker image inspect "$ANONIFY_IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.licenses"}}')
           [ "$licence" = Apache-2.0 ] || { echo "::error::the licence label is '$licence'"; exit 1; }
 
-          # A line of text, drawn here where there are fonts, read in there
-          # where there is no network.
+          # A line of text, drawn here, read in there where there is no
+          # network. In DejaVu Sans from the dev dependencies, not the runner's
+          # `sans-serif`: ubuntu-26.04 has none, and the line came out blank.
           node -e "
-            const { createCanvas } = require('@napi-rs/canvas')
+            const { createCanvas, GlobalFonts } = require('@napi-rs/canvas')
+            const path = require('path')
+            GlobalFonts.registerFromPath(path.join(path.dirname(require.resolve('dejavu-fonts-ttf/package.json')), 'ttf', 'DejaVuSans.ttf'), 'DejaVu Sans')
             const canvas = createCanvas(700, 140)
             const context = canvas.getContext('2d')
             context.fillStyle = '#fff'
             context.fillRect(0, 0, 700, 140)
             context.fillStyle = '#000'
-            context.font = '56px sans-serif'
+            context.font = '56px DejaVu Sans'
             context.fillText('OFFLINE SCAN 2026', 24, 92)
             require('fs').writeFileSync('ocr-check.png', canvas.toBuffer('image/png'))"
           docker run --rm --network none -v "$PWD/ocr-check.png:/tmp/ocr-check.png:ro" -w /app "$ANONIFY_IMAGE" node -e "

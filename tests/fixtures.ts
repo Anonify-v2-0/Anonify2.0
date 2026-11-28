@@ -1,3 +1,6 @@
+import { createRequire } from "node:module"
+import path from "node:path"
+
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib"
 
 /** Text used across the redaction-correctness suites. */
@@ -156,7 +159,9 @@ export async function makeDocxFixture(): Promise<Uint8Array> {
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph(SENSITIVE.person)] }),
+                  new TableCell({
+                    children: [new Paragraph(SENSITIVE.person)],
+                  }),
                   new TableCell({
                     children: [new Paragraph(SENSITIVE.account)],
                   }),
@@ -254,7 +259,10 @@ export async function makeLongDocxFixture(
     body.splice(
       breakAfter + 1,
       0,
-      new Paragraph({ children: [new TextRun("After the break.")], pageBreakBefore: true })
+      new Paragraph({
+        children: [new TextRun("After the break.")],
+        pageBreakBefore: true,
+      })
     )
   }
 
@@ -347,14 +355,26 @@ export const SCANNED_TEXT = "Patient John Smith"
  * so nothing in the file carries a text object.
  */
 export async function makeScannedTextPdfFixture(): Promise<Uint8Array> {
-  const { createCanvas } = await import("@napi-rs/canvas")
+  const { createCanvas, GlobalFonts } = await import("@napi-rs/canvas")
+
+  // A font of our own rather than whatever `sans-serif` resolves to. The
+  // ubuntu-26.04 runner has none, and the canvas then draws the text as
+  // nothing at all: a blank page that OCR correctly reads as empty.
+  const dejaVu = path.join(
+    path.dirname(
+      createRequire(import.meta.url).resolve("dejavu-fonts-ttf/package.json")
+    ),
+    "ttf",
+    "DejaVuSans.ttf"
+  )
+  GlobalFonts.registerFromPath(dejaVu, "DejaVu Sans")
 
   const canvas = createCanvas(1224, 400)
   const context = canvas.getContext("2d")
   context.fillStyle = "#ffffff"
   context.fillRect(0, 0, canvas.width, canvas.height)
   context.fillStyle = "#000000"
-  context.font = "64px sans-serif"
+  context.font = "64px 'DejaVu Sans'"
   context.fillText(SCANNED_TEXT, 60, 200)
 
   const pdf = await PDFDocument.create()
