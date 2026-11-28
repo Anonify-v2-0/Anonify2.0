@@ -127,13 +127,15 @@ export async function loadWorkbook(
   bytes: Uint8Array
 ): Promise<ExcelJS.Workbook> {
   const workbook = new ExcelJS.Workbook()
-  // Buffer is a Uint8Array view; exceljs wants an ArrayBuffer-backed buffer.
-  await workbook.xlsx.load(
-    Buffer.from(bytes).buffer.slice(
-      bytes.byteOffset,
-      bytes.byteOffset + bytes.byteLength
-    ) as ArrayBuffer
-  )
+  // exceljs wants an ArrayBuffer holding the file and nothing else. A typed
+  // array's slice() is a copy in an ArrayBuffer of its own, exactly that size.
+  //
+  // Not Buffer.from(bytes).buffer: a small Buffer is carved out of a shared
+  // pool, so its ArrayBuffer holds other data around it at an offset of its
+  // own, not the source's. Node 26 raised the pool from 8 KiB to 64 KiB, so
+  // every spreadsheet under 32 KiB came out as the wrong bytes and failed to
+  // export with "Can't find end of central directory".
+  await workbook.xlsx.load(bytes.slice().buffer as ArrayBuffer)
   return workbook
 }
 

@@ -34,13 +34,31 @@ describe("xlsx extraction", () => {
     ])
   })
 
+  // Storage hands back views into larger buffers, and Node hands back small
+  // Buffers carved out of a shared pool (64 KiB from Node 26). Reading the
+  // bytes at the wrong offset failed every export of a small spreadsheet.
+  it("reads a workbook that sits at an offset inside a larger buffer", async () => {
+    const bytes = await makeXlsxFixture()
+    const backing = new Uint8Array(bytes.byteLength + 4096).fill(0x5a)
+    backing.set(bytes, 1234)
+    const view = backing.subarray(1234, 1234 + bytes.byteLength)
+
+    const { document } = await extractXlsx("doc_1", view)
+    expect((document.sheets ?? []).map((sheet) => sheet.name)).toEqual([
+      "Customers",
+      "Archive",
+    ])
+  })
+
   it("keeps hidden rows and hidden sheets visible to the pipeline", async () => {
     const bytes = await makeXlsxFixture()
     const { document } = await extractXlsx("doc_1", bytes)
     const [customers, archive] = document.sheets ?? []
 
     expect(customers.hiddenRows).toContain(3)
-    expect(archive.cells.some((cell) => cell.value === SENSITIVE.email)).toBe(true)
+    expect(archive.cells.some((cell) => cell.value === SENSITIVE.email)).toBe(
+      true
+    )
   })
 
   it("records which sheets the workbook hides", async () => {
@@ -209,10 +227,10 @@ describe("xlsx export verification", () => {
   })
 
   it("does not ask the export to remove a header it keeps on purpose", () => {
-    const plan = buildXlsxPlan(
-      [columnRedaction("Customers", 2, "Email")],
-      { addLabels: false, sanitizeMetadata: false }
-    )
+    const plan = buildXlsxPlan([columnRedaction("Customers", 2, "Email")], {
+      addLabels: false,
+      sanitizeMetadata: false,
+    })
 
     expect(plan.columns).toEqual([{ sheet: "Customers", column: 2 }])
     expect(plan.values).not.toContain("Email")
@@ -258,7 +276,8 @@ describe("xlsx export verification", () => {
     expect(report.passed).toBe(true)
 
     // The column's data is gone and its name is not, which is the whole point.
-    const [customers] = (await extractXlsx("doc_1", output)).document.sheets ?? []
+    const [customers] =
+      (await extractXlsx("doc_1", output)).document.sheets ?? []
     expect(customers.headers.slice(0, 2)).toEqual(["Name", "Email"])
     expect(
       customers.cells.filter((cell) => cell.column <= 2 && cell.row > 1)
