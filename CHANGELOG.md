@@ -14,6 +14,20 @@ new section below at the moment it moves the version. See
 
 <!-- next-version -->
 
+## [1.19.1] - 2026-11-28
+
+### Fixed
+
+- Spreadsheets smaller than about 4 KB export again. They had been read at the
+  wrong offset in memory and failed with "Can't find end of central directory" (#256)
+
+### Security
+
+- The image runs on Node 26 instead of Node 22, and ships Next.js 16.4.6, which
+  fixes critical, high and moderate advisories in the 16.3 release it replaces.
+  Also patched: zod (memory exhaustion validating oversized collections),
+  postal-mime 4, undici, effect, `@azure/msal-node`, fast-xml-parser and qs (#256)
+
 ## [1.19.0] - 2026-10-11
 
 ### Added
