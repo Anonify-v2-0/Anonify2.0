@@ -8,7 +8,7 @@
 # Pinned by digest, so rebuilding the same commit cannot silently change the
 # base (#178). Dependabot moves the pin (.github/dependabot.yml), and each move
 # goes through the Compose job in CI like any other change.
-FROM node:26-slim@sha256:193fe51b64e77981119c98c2002c9e32a70e2f006fb4d25068ce0558998917f0 AS base
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
 # The version comes from package.json's packageManager field, so the image and a
