@@ -8,7 +8,7 @@
 # Pinned by digest, so rebuilding the same commit cannot silently change the
 # base (#178). Dependabot moves the pin (.github/dependabot.yml), and each move
 # goes through the Compose job in CI like any other change.
-FROM node:26-slim@sha256:193fe51b64e77981119c98c2002c9e32a70e2f006fb4d25068ce0558998917f0 AS base
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
 # The version comes from package.json's packageManager field, so the image and a
@@ -107,15 +107,26 @@ COPY prisma ./prisma
 # About 3 MB per language at the standard variant. Laid out like the runtime
 # cache, one directory per variant, so lib/ocr/tesseract.ts never reads a
 # model of the wrong one.
+#
+# Up to three tries, because the CDN fetch is the one step here that depends on
+# someone else's server: a single "fetch failed" from it crashed the whole build
+# (tesseract.js throws from its worker rather than rejecting), and failed a
+# nightly load guard that had nothing to do with OCR. Three failures in a row
+# still fail the build, so an image is never shipped without its model.
 FROM deps AS ocr
 ARG OCR_PRELOAD_LANGUAGES=eng
 ARG OCR_PRELOAD_MODEL=standard
 COPY tsconfig.json ./
 COPY lib ./lib
 COPY types ./types
-RUN TESSERACT_CACHE_PATH=/opt/anonify/tessdata OCR_PROVIDER=tesseract \
-    OCR_TESSERACT_LANGUAGE="$OCR_PRELOAD_LANGUAGES" OCR_TESSERACT_MODEL="$OCR_PRELOAD_MODEL" \
-    pnpm run ocr:warm
+RUN for attempt in 1 2 3; do \
+      TESSERACT_CACHE_PATH=/opt/anonify/tessdata OCR_PROVIDER=tesseract \
+      OCR_TESSERACT_LANGUAGE="$OCR_PRELOAD_LANGUAGES" OCR_TESSERACT_MODEL="$OCR_PRELOAD_MODEL" \
+      pnpm run ocr:warm && break; \
+      [ "$attempt" = 3 ] && exit 1; \
+      echo "ocr:warm failed (attempt $attempt of 3), retrying in $((attempt * 10))s"; \
+      sleep $((attempt * 10)); \
+    done
 
 # ---- world ------------------------------------------------------------------
 # The workflow runtime loads its world with `require(WORKFLOW_TARGET_WORLD)` at

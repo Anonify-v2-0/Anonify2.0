@@ -1,5 +1,5 @@
 {
   "runtime": "ollama/ollama:0.34.3",
   "model": "qwen3-vl:4b-instruct",
-  "digest": "ee4b975b58c17ce268cd19d40db35d5edc64603035d2ffc1fee1968eb0947f7b"
+  "digest": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
 }
