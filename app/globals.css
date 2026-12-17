@@ -281,3 +281,183 @@
     animation-delay: 400ms;
   }
 }
+
+/*
+  The landing page.
+
+  The backdrop is DESIGN.md §17's "subtle texture": a faint dot grid that fades
+  out down the page, and a low red warmth behind the hero's document. Nothing
+  here moves except what explains something — the hero's scene, the scan line
+  in the Detect drawing — and the entrances are one-time fades.
+*/
+.landing-backdrop {
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 28%, rgba(255, 0, 0, 0.09), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0) 0 0 / 28px 28px;
+  mask-image: linear-gradient(to bottom, black 0%, black 45%, transparent 100%);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.hero-in {
+  animation: hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 200ms,
+      background-color 200ms;
+  }
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The line joining the four stages, drawn when the first one comes into view. */
+.pipeline-rail {
+  background: linear-gradient(90deg, transparent, var(--red-border) 12%, var(--red-border) 88%, transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms;
+}
+ol:has(> [data-shown]) > .pipeline-rail {
+  transform: scaleX(1);
+}
+
+@keyframes scan-line {
+  0% {
+    top: -24px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.scan-line {
+  background: linear-gradient(to bottom, transparent, rgba(255, 0, 0, 0.16) 85%, rgba(255, 0, 0, 0.9) 96%, transparent);
+  animation: scan-line 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.cta-panel {
+  background-image:
+    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(255, 0, 0, 0.16), transparent 60%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: auto, 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+  [data-reveal] {
+    transform: none !important;
+  }
+  .pipeline-rail {
+    transition: none;
+  }
+  .scan-line {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/*
+  "Removed, not covered": two layer drawings in CSS 3D. The overlay's box
+  layer lifts away from the page and settles back, again and again, showing
+  the text still under it; the export is drawn as the single layer it is.
+*/
+.layer-stage {
+  perspective: 1400px;
+}
+.layer-iso {
+  transform: translate(-50%, -46%) rotateX(54deg) rotateZ(-32deg);
+  transform-style: preserve-3d;
+}
+@media (max-width: 39.999rem) {
+  .layer-iso {
+    transform: translate(-50%, -46%) scale(0.8) rotateX(54deg) rotateZ(-32deg);
+  }
+}
+.layer {
+  transform-style: preserve-3d;
+}
+@keyframes layer-lift {
+  0%,
+  14% {
+    transform: translateZ(1px);
+  }
+  42%,
+  78% {
+    transform: translateZ(84px);
+  }
+  100% {
+    transform: translateZ(1px);
+  }
+}
+.layer-lift {
+  animation: layer-lift 5.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+/* "What it reads": the floor under the exploded format, and its labels. */
+.anatomy-floor {
+  background:
+    radial-gradient(ellipse 50% 60% at 42% 62%, rgba(255, 0, 0, 0.08), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0) 0 0 / 24px 24px;
+}
+.anatomy-label .anatomy-dot {
+  transition: background-color 250ms, box-shadow 250ms;
+}
+.anatomy-label[data-found] .anatomy-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.18);
+}
+@keyframes anatomy-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.anatomy-progress {
+  transform-origin: left;
+  animation: anatomy-progress linear both;
+}
+@keyframes anatomy-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anatomy-fade {
+  animation: anatomy-fade 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-lift {
+    animation: none;
+    transform: translateZ(70px);
+  }
+  .anatomy-fade,
+  .anatomy-progress {
+    animation: none;
+  }
+}
