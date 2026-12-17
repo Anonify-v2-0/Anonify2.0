@@ -50,6 +50,7 @@ import {
 } from "@/lib/redaction/vault-envelope"
 import { azureConfigFromEnv, createAzureDriver } from "@/lib/storage/azure"
 import { createS3Driver } from "@/lib/storage/drivers"
+import { decodeDocumentExportEvent } from "@/lib/workflows/document-export-events"
 
 const SENSITIVE = {
   person: "John Smith",
@@ -1097,6 +1098,74 @@ type ExportView = {
   artifacts: ExportedArtifactView[] | null
 }
 
+/** How long the progress stream is followed before the status is read instead. */
+const EXPORT_STREAM_TIMEOUT_MS = 120_000
+
+/**
+ * The export's progress stream, read the way the dialog reads it
+ * (`followExport` in lib/redaction/export-client.ts): frame by frame, until
+ * the `export.finished` event or the `end` frame, and then let go. Returns how
+ * many events arrived; a 409 means the export had already finished, so none.
+ *
+ * Waiting for the connection to close instead hung the Compose jobs for their
+ * whole 20 minutes, now and then, with the export long finished: the run's
+ * finished event arrived, the close behind it never reached the reader, and
+ * keep-alive comments held the connection open. The dialog never noticed,
+ * because it stops at the event. The time limit is a backstop: a stream that
+ * goes quiet falls back to the status, as the dialog's does.
+ */
+async function followExportStream(streamUrl: string): Promise<number> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), EXPORT_STREAM_TIMEOUT_MS)
+  let events = 0
+  try {
+    const stream = await call(streamUrl, {
+      headers: { accept: "text/event-stream" },
+      signal: controller.signal,
+    })
+    if (!stream.ok || !stream.body) return 0
+
+    const reader = stream.body.pipeThrough(new TextDecoderStream()).getReader()
+    let buffer = ""
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) return events
+      buffer += value
+      let boundary = buffer.indexOf("\n\n")
+      while (boundary !== -1) {
+        const frame = buffer.slice(0, boundary)
+        buffer = buffer.slice(boundary + 2)
+        boundary = buffer.indexOf("\n\n")
+        let data = ""
+        for (const line of frame.split("\n")) {
+          if (line.startsWith("event:") && line.includes("end")) {
+            await reader.cancel().catch(() => undefined)
+            return events
+          }
+          if (line.startsWith("data:")) data += line.slice(5).trim()
+        }
+        if (!data) continue
+        events += 1
+        if (decodeDocumentExportEvent(data)?.type === "export.finished") {
+          await reader.cancel().catch(() => undefined)
+          return events
+        }
+      }
+    }
+  } catch (error) {
+    if (controller.signal.aborted) {
+      step(
+        `progress stream still open after ${EXPORT_STREAM_TIMEOUT_MS / 1000}s; ` +
+          "reading the status instead"
+      )
+      return events
+    }
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /**
  * An export, the way the dialog asks for one (#187): in the background, with
  * a key the vault is sealed to, followed on its progress stream to the end,
@@ -1123,13 +1192,7 @@ async function exportInBackground(
     "export"
   )
 
-  // The stream runs until the export finishes; a 409 means it already has.
-  let events = 0
-  const stream = await call(started.streamUrl, {
-    headers: { accept: "text/event-stream" },
-  })
-  if (stream.ok)
-    events = ((await stream.text()).match(/^data: /gm) ?? []).length
+  const events = await followExportStream(started.streamUrl)
 
   for (let attempt = 0; attempt < 240; attempt++) {
     const { export: view } = await json<{ export: ExportView }>(
