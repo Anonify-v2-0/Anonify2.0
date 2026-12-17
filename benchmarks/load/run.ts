@@ -80,6 +80,9 @@ Scale-in
 
 Stub provider
   --stub                 run the stub provider for the length of the run
+  --stub-remote          the target uses a stub running elsewhere, such as one
+                         deployed beside it, with the settings below; recorded
+                         as a stub run, without call counts
   --stub-port <n>        (default 4010)
   --stub-latency <ms>    median answer time (default 800)
   --stub-429 <0-1>       share of calls refused with 429 (default 0.02)
@@ -176,6 +179,7 @@ async function main(): Promise<void> {
       "kill-at": { type: "string" },
       "recovery-timeout": { type: "string" },
       stub: { type: "boolean", default: false },
+      "stub-remote": { type: "boolean", default: false },
       "stub-port": { type: "string" },
       "stub-latency": { type: "string" },
       "stub-429": { type: "string" },
@@ -209,6 +213,10 @@ async function main(): Promise<void> {
   }
   const stubPublicUrl =
     values["stub-public-url"] ?? `http://host.docker.internal:${stubPort}/v1`
+  if (values.stub && values["stub-remote"])
+    throw new Error(
+      "--stub runs the stub here and --stub-remote says it runs elsewhere: give one"
+    )
 
   if (command === "stub") {
     const stub = await startStubProvider(stubOptions)
@@ -336,8 +344,8 @@ async function main(): Promise<void> {
         `${c.dim("formats")}    ${formats.join(", ")}`,
         ...(topology ? [`${c.dim("topology")}   ${topology}`] : []),
         `${c.dim("provider")}   ${
-          values.stub
-            ? `stub, ${stubOptions.latencyMs}ms median, ${Math.round(stubOptions.rateLimitShare * 100)}% 429`
+          values.stub || values["stub-remote"]
+            ? `${values["stub-remote"] ? "remote stub" : "stub"}, ${stubOptions.latencyMs}ms median, ${Math.round(stubOptions.rateLimitShare * 100)}% 429`
             : "whatever the target is configured with"
         }`,
         ...(scenario === "scale-in"
@@ -468,7 +476,11 @@ async function main(): Promise<void> {
       ),
       formats,
     },
-    stub: stub ? { ...stubOptions, ...stub.counters } : null,
+    stub: stub
+      ? { ...stubOptions, ...stub.counters }
+      : values["stub-remote"]
+        ? { ...stubOptions, remote: true as const }
+        : null,
     summary,
     observation,
   }

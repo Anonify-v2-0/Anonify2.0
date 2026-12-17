@@ -145,6 +145,23 @@ describe("load charts", () => {
     expect(throughput.svg.dark).toContain("<svg")
   })
 
+  it("counts a run against a remote stub (--stub-remote) as a stub run", () => {
+    const remote = {
+      ...result({ cpus: 2, documentsPerMinute: 12 }),
+      stub: {
+        port: 4010,
+        latencyMs: 800,
+        rateLimitShare: 0.02,
+        seed: 1,
+        remote: true,
+      },
+    }
+    const throughput = buildLoadReport(named([remote])).charts.find(
+      (chart) => chart.name === "load-throughput"
+    )!
+    expect(throughput.table.split("\n").slice(2)).toHaveLength(1)
+  })
+
   it("charts time to ready by reviewers on the 2 vCPU unit", () => {
     const report = buildLoadReport(
       named([

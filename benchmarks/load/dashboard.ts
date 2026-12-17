@@ -384,7 +384,10 @@ type Result = {
       memoryLimitBytes: number
     }[]
   }
-  stub: { calls: number; refused: number } | null
+  stub:
+    | { calls: number; refused: number }
+    | { remote: true; latencyMs: number; rateLimitShare: number }
+    | null
 }
 
 export function summaryBoxes(result: Result, c: Palette): string {
@@ -450,7 +453,9 @@ export function summaryBoxes(result: Result, c: Palette): string {
           ? [
               row(
                 "stub provider",
-                `${result.stub.calls} calls, ${result.stub.refused} refused with 429`
+                "remote" in result.stub
+                  ? `remote, ${result.stub.latencyMs}ms median, ${Math.round(result.stub.rateLimitShare * 100)}% 429; calls not seen from here`
+                  : `${result.stub.calls} calls, ${result.stub.refused} refused with 429`
               ),
             ]
           : []),

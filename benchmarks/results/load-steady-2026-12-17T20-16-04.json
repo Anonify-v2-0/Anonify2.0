@@ -1,0 +1,298 @@
+{
+  "kind": "anonify-load",
+  "version": 1,
+  "scenario": "steady",
+  "startedAt": "2026-12-17T20:16:04.923Z",
+  "finishedAt": "2026-12-17T20:23:33.265Z",
+  "target": "https://<railway-web>.up.railway.app",
+  "commit": "06b4be8",
+  "harness": {
+    "host": "Mac.lan",
+    "cpus": 10,
+    "node": "v26.13.1"
+  },
+  "topology": {
+    "workers": 2,
+    "workerCpus": 2,
+    "workerMemory": "1g",
+    "labels": {
+      "platform": "railway-trial",
+      "cpuConcurrency": "1",
+      "jobConcurrency": "2",
+      "heap": "384m",
+      "image": "nabeelwasif/anonify2.0:1.19.3",
+      "region": "ams"
+    }
+  },
+  "options": {
+    "reviewers": 4,
+    "durationMs": 300000,
+    "warmupMs": 60000,
+    "thinkMs": 2000,
+    "readyTimeoutMs": 900000,
+    "batchSize": 6,
+    "documents": 200,
+    "windowMs": 60000,
+    "export": true,
+    "keep": false,
+    "sseSample": 0.25,
+    "termAt": 0.33,
+    "killAt": 0.66,
+    "recoveryTimeoutMs": 900000,
+    "formats": [
+      "pdf",
+      "scan",
+      "docx",
+      "xlsx",
+      "eml",
+      "image"
+    ]
+  },
+  "stub": {
+    "port": 4010,
+    "latencyMs": 800,
+    "rateLimitShare": 0.02,
+    "seed": 1,
+    "remote": true
+  },
+  "summary": {
+    "window": {
+      "from": "2026-12-17T20:17:05.777Z",
+      "seconds": 240
+    },
+    "documents": {
+      "started": 66,
+      "ready": 66,
+      "failed": 0,
+      "lost": 0,
+      "refusedAtReservation": 0,
+      "degradedAnalyses": 0,
+      "failures": {}
+    },
+    "throughput": {
+      "documentsPerMinute": 13,
+      "pagesPerMinute": 44.25,
+      "perWorker": {
+        "documentsPerMinute": 6.5,
+        "pagesPerMinute": 22.13
+      },
+      "drainSeconds": 411
+    },
+    "byFormat": {
+      "xlsx": {
+        "ready": 10,
+        "failed": 0,
+        "documentsPerMinute": 2,
+        "pagesPerMinute": 0,
+        "timeToReadyMs": {
+          "count": 10,
+          "p50": 56248,
+          "p95": 178140,
+          "p99": 178140,
+          "max": 178140
+        }
+      },
+      "eml": {
+        "ready": 10,
+        "failed": 0,
+        "documentsPerMinute": 2,
+        "pagesPerMinute": 9,
+        "timeToReadyMs": {
+          "count": 10,
+          "p50": 60946,
+          "p95": 177461,
+          "p99": 177461,
+          "max": 177461
+        }
+      },
+      "pdf": {
+        "ready": 12,
+        "failed": 0,
+        "documentsPerMinute": 2.5,
+        "pagesPerMinute": 8.75,
+        "timeToReadyMs": {
+          "count": 12,
+          "p50": 57241,
+          "p95": 185667,
+          "p99": 185667,
+          "max": 185667
+        }
+      },
+      "image": {
+        "ready": 10,
+        "failed": 0,
+        "documentsPerMinute": 2,
+        "pagesPerMinute": 2,
+        "timeToReadyMs": {
+          "count": 10,
+          "p50": 71700,
+          "p95": 191372,
+          "p99": 191372,
+          "max": 191372
+        }
+      },
+      "docx": {
+        "ready": 12,
+        "failed": 0,
+        "documentsPerMinute": 2.5,
+        "pagesPerMinute": 17.5,
+        "timeToReadyMs": {
+          "count": 12,
+          "p50": 71340,
+          "p95": 189407,
+          "p99": 189407,
+          "max": 189407
+        }
+      },
+      "scan": {
+        "ready": 12,
+        "failed": 0,
+        "documentsPerMinute": 2,
+        "pagesPerMinute": 7,
+        "timeToReadyMs": {
+          "count": 12,
+          "p50": 74509,
+          "p95": 299412,
+          "p99": 299412,
+          "max": 299412
+        }
+      }
+    },
+    "exportMs": {
+      "count": 66,
+      "p50": 2731,
+      "p95": 15090,
+      "p99": 124849,
+      "max": 124849
+    },
+    "sseLagMs": {
+      "count": 196,
+      "p50": 149,
+      "p95": 1467,
+      "p99": 8256,
+      "max": 8273
+    },
+    "routes": {
+      "DELETE /api/documents/:id": {
+        "count": 66,
+        "p50": 404,
+        "p95": 724,
+        "p99": 1539,
+        "max": 1539
+      },
+      "GET /": {
+        "count": 4,
+        "p50": 853,
+        "p95": 854,
+        "p99": 854,
+        "max": 854
+      },
+      "GET /api/batches/:id": {
+        "count": 903,
+        "p50": 325,
+        "p95": 430,
+        "p99": 627,
+        "max": 1429
+      },
+      "GET /api/documents/:id/export/:exportId": {
+        "count": 434,
+        "p50": 328,
+        "p95": 477,
+        "p99": 727,
+        "max": 938
+      },
+      "GET /api/documents/:id/redactions": {
+        "count": 66,
+        "p50": 297,
+        "p95": 369,
+        "p99": 583,
+        "max": 583
+      },
+      "GET /api/documents/:id/usage": {
+        "count": 66,
+        "p50": 285,
+        "p95": 366,
+        "p99": 383,
+        "max": 383
+      },
+      "GET <download>": {
+        "count": 66,
+        "p50": 459,
+        "p95": 1623,
+        "p99": 2187,
+        "max": 2187
+      },
+      "PATCH /api/documents/:id/redactions": {
+        "count": 43,
+        "p50": 280,
+        "p95": 566,
+        "p99": 1343,
+        "max": 1343
+      },
+      "POST /api/batches": {
+        "count": 11,
+        "p50": 347,
+        "p95": 421,
+        "p99": 421,
+        "max": 421
+      },
+      "POST /api/documents/:id/export": {
+        "count": 66,
+        "p50": 329,
+        "p95": 398,
+        "p99": 470,
+        "max": 470
+      },
+      "POST /api/documents/:id/process": {
+        "count": 66,
+        "p50": 324,
+        "p95": 483,
+        "p99": 737,
+        "max": 737
+      },
+      "PUT /api/upload/local": {
+        "count": 66,
+        "p50": 507,
+        "p95": 1365,
+        "p99": 1776,
+        "max": 1776
+      }
+    },
+    "httpFailures": {},
+    "throttled": {},
+    "errors": {},
+    "events": [],
+    "lost": []
+  },
+  "observation": {
+    "metrics": [
+      {
+        "source": "https://<railway-web>.up.railway.app/api/metrics",
+        "samples": 91,
+        "peak": {
+          "process_resident_memory_bytes": 274747392,
+          "nodejs_eventloop_lag_p99_seconds": 0.017104895,
+          "anonify_queue_jobs_ready": 20,
+          "anonify_queue_jobs_locked": 34,
+          "anonify_queue_oldest_ready_seconds": 101.92826,
+          "anonify_cpu_slots_in_use": 0,
+          "anonify_cpu_slots_waiting": 0,
+          "anonify_db_pool_total": 5,
+          "anonify_db_pool_waiting": 0
+        },
+        "last": {
+          "process_resident_memory_bytes": 253198336,
+          "nodejs_eventloop_lag_p99_seconds": 0.011296767,
+          "anonify_queue_jobs_ready": 0,
+          "anonify_queue_jobs_locked": 31,
+          "anonify_queue_oldest_ready_seconds": 0,
+          "anonify_cpu_slots_in_use": 0,
+          "anonify_cpu_slots_waiting": 0,
+          "anonify_db_pool_total": 2,
+          "anonify_db_pool_waiting": 0
+        }
+      }
+    ],
+    "containers": []
+  }
+}

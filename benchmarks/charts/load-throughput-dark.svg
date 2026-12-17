@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>
+<title id="t">Throughput per worker unit</title>
+<desc id="d">Throughput per worker unit. 2 vCPU · 1g · 6.5 docs pdf 4.4, scan 3.5, docx 8.8, xlsx 0.0, eml 4.5, image 1.0.</desc>
+<rect x="0.5" y="0.5" width="879" height="217" rx="12" fill="#1a1a19" stroke="rgba(255,255,255,0.10)"/>
+<text x="28" y="38" font-size="17" font-weight="600" fill="#ffffff">Throughput per worker unit</text>
+<text x="28" y="60" font-size="12.5" fill="#c3c2b7">Pages a minute one worker of each size finished, by format, at its busiest steady run; documents a minute by its size</text>
+<rect x="28" y="78" width="12" height="12" rx="3" fill="#3987e5"/><text x="46" y="88" font-size="12" fill="#c3c2b7">pdf</text><rect x="84.16" y="78" width="12" height="12" rx="3" fill="#d95926"/><text x="102.16" y="88" font-size="12" fill="#c3c2b7">scan</text><rect x="147.04" y="78" width="12" height="12" rx="3" fill="#199e70"/><text x="165.04" y="88" font-size="12" fill="#c3c2b7">docx</text><rect x="209.92" y="78" width="12" height="12" rx="3" fill="#d55181"/><text x="227.92" y="88" font-size="12" fill="#c3c2b7">eml</text><rect x="266.08" y="78" width="12" height="12" rx="3" fill="#008300"/><text x="284.08" y="88" font-size="12" fill="#c3c2b7">image</text>
+<line x1="191.84" y1="118" x2="191.84" y2="142" stroke="#2c2c2a"/>
+<line x1="334.38" y1="118" x2="334.38" y2="142" stroke="#2c2c2a"/>
+<line x1="476.92" y1="118" x2="476.92" y2="142" stroke="#2c2c2a"/>
+<line x1="619.46" y1="118" x2="619.46" y2="142" stroke="#2c2c2a"/>
+<line x1="762" y1="118" x2="762" y2="142" stroke="#2c2c2a"/>
+<text x="181.84" y="133" font-size="12" fill="#ffffff" text-anchor="end">2 vCPU · 1g · 6.5 docs</text>
+<g><title>2 vCPU · 1g · 6.5 docs, pdf: 4.4 (20%)</title><path d="M191.84 120H289.62V138H191.84Z" fill="#3987e5"/></g>
+<g><title>2 vCPU · 1g · 6.5 docs, scan: 3.5 (16%)</title><path d="M291.62 120H369.44V138H291.62Z" fill="#d95926"/></g>
+<g><title>2 vCPU · 1g · 6.5 docs, docx: 8.8 (40%)</title><path d="M371.44 120H569V138H371.44Z" fill="#199e70"/></g>
+<g><title>2 vCPU · 1g · 6.5 docs, eml: 4.5 (20%)</title><path d="M571 120H671.63V138H571Z" fill="#d55181"/></g>
+<g><title>2 vCPU · 1g · 6.5 docs, image: 1.0 (5%)</title><path d="M673.63 120H692.43Q696.43 120 696.43 124V134Q696.43 138 692.43 138H673.63Z" fill="#008300"/></g>
+<text x="704.43" y="133" font-size="10.5" fill="#c3c2b7">22.1/min</text>
+<text x="191.84" y="156" font-size="10.5" fill="#898781" text-anchor="middle">0.0</text>
+<text x="334.38" y="156" font-size="10.5" fill="#898781" text-anchor="middle">6.3</text>
+<text x="476.92" y="156" font-size="10.5" fill="#898781" text-anchor="middle">12.5</text>
+<text x="619.46" y="156" font-size="10.5" fill="#898781" text-anchor="middle">18.8</text>
+<text x="762" y="156" font-size="10.5" fill="#898781" text-anchor="middle">25.0</text>
+<text x="28" y="200" font-size="11" fill="#898781">Stub provider, so the time is Anonify's own. Each unit's best steady run; the table has its reviewers and workers.</text>
+</svg>
