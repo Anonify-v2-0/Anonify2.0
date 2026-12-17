@@ -14,6 +14,18 @@ new section below at the moment it moves the version. See
 
 <!-- next-version -->
 
+## [1.19.2] - 2026-12-17
+
+### Security
+
+- Patched dependencies the image carried with known advisories: cross-spawn
+  (command injection, critical, Windows only), ws (memory exhaustion through
+  pong replies), unzipper (Zip Slip on extract, a path Anonify does not call),
+  semver (ReDoS in range parsing) and minimatch 11. Also picks up the latest
+  node:26-slim base image. Left for upstream: minimatch 9 and 10 under the
+  workflow tooling and glob 7 under exceljs, which are fixed only in majors
+  their parents do not accept yet (#259)
+
 ## [1.19.1] - 2026-11-28
 
 ### Fixed
