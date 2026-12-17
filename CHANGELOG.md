@@ -14,6 +14,16 @@ new section below at the moment it moves the version. See
 
 <!-- next-version -->
 
+## [1.19.3] - 2026-12-17
+
+### Changed
+
+- The landing page shows what Anonify does instead of describing it: a 3D
+  document being scanned, reviewed and redacted in the hero, each format taken
+  apart into the layers a value can hide in, and an overlay redaction set beside
+  a real removal. The 3D loads after the page, pauses off screen, and holds a
+  still frame for anyone who asks for reduced motion (#261)
+
 ## [1.19.2] - 2026-12-17
 
 ### Security
