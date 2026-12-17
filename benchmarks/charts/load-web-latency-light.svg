@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="526" viewBox="0 0 880 526" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>
+<title id="t">Web-route latency while reading</title>
+<desc id="d">Web-route latency while reading. GET /api/documents: p50 342ms, p95 2382ms; GET /api/documents/:id/content?view=outline: p50 614ms, p95 1247ms; GET /api/documents/:id/content?page: p50 600ms, p95 1077ms; POST /api/documents/:id/search: p50 686ms, p95 1058ms; GET /api/batches/:id: p50 340ms, p95 628ms; GET /api/documents/:id/redactions: p50 341ms, p95 539ms; DELETE /api/documents/:id: p50 416ms, p95 533ms.</desc>
+<rect x="0.5" y="0.5" width="879" height="525" rx="12" fill="#fcfcfb" stroke="rgba(11,11,11,0.10)"/>
+<text x="28" y="38" font-size="17" font-weight="600" fill="#0b0b0b">Web-route latency while reading</text>
+<text x="28" y="60" font-size="12.5" fill="#52514e">20 reviewers listing, opening pages, reading suggestions and searching, nothing processing</text>
+<rect x="28" y="78" width="12" height="12" rx="3" fill="#2a78d6"/><text x="46" y="88" font-size="12" fill="#52514e">p50</text><rect x="84.16" y="78" width="12" height="12" rx="3" fill="#eb6834"/><text x="102.16" y="88" font-size="12" fill="#52514e">p95</text>
+<line x1="258" y1="114" x2="258" y2="468" stroke="#e1e0d9"/>
+<text x="258" y="484" font-size="11" fill="#898781" text-anchor="middle">100ms</text>
+<line x1="520" y1="114" x2="520" y2="468" stroke="#e1e0d9"/>
+<text x="520" y="484" font-size="11" fill="#898781" text-anchor="middle">1000ms</text>
+<line x1="782" y1="114" x2="782" y2="468" stroke="#e1e0d9"/>
+<text x="782" y="484" font-size="11" fill="#898781" text-anchor="middle">10000ms</text>
+<line x1="258" y1="114" x2="258" y2="468" stroke="#c3c2b7"/>
+<text x="248" y="143" font-size="12" fill="#0b0b0b" text-anchor="end">GET /api/documents</text>
+<g><title>GET /api/documents, p50: 342ms</title><path d="M258 124H393.91Q397.91 124 397.91 128V134Q397.91 138 393.91 138H258Z" fill="#2a78d6"/></g>
+<text x="403.91" y="135" font-size="10.5" fill="#52514e">342ms</text>
+<g><title>GET /api/documents, p95: 2382ms</title><path d="M258 140H614.76Q618.76 140 618.76 144V150Q618.76 154 614.76 154H258Z" fill="#eb6834"/></g>
+<text x="624.76" y="151" font-size="10.5" fill="#52514e">2382ms</text>
+<text x="248" y="193" font-size="12" fill="#0b0b0b" text-anchor="end">GET /api/documents/:id/content?view=outline</text>
+<g><title>GET /api/documents/:id/content?view=outline, p50: 614ms</title><path d="M258 174H460.5Q464.5 174 464.5 178V184Q464.5 188 460.5 188H258Z" fill="#2a78d6"/></g>
+<text x="470.5" y="185" font-size="10.5" fill="#52514e">614ms</text>
+<g><title>GET /api/documents/:id/content?view=outline, p95: 1247ms</title><path d="M258 190H541.12Q545.12 190 545.12 194V200Q545.12 204 541.12 204H258Z" fill="#eb6834"/></g>
+<text x="551.12" y="201" font-size="10.5" fill="#52514e">1247ms</text>
+<text x="248" y="243" font-size="12" fill="#0b0b0b" text-anchor="end">GET /api/documents/:id/content?page</text>
+<g><title>GET /api/documents/:id/content?page, p50: 600ms</title><path d="M258 224H457.88Q461.88 224 461.88 228V234Q461.88 238 457.88 238H258Z" fill="#2a78d6"/></g>
+<text x="467.88" y="235" font-size="10.5" fill="#52514e">600ms</text>
+<g><title>GET /api/documents/:id/content?page, p95: 1077ms</title><path d="M258 240H524.44Q528.44 240 528.44 244V250Q528.44 254 524.44 254H258Z" fill="#eb6834"/></g>
+<text x="534.44" y="251" font-size="10.5" fill="#52514e">1077ms</text>
+<text x="248" y="293" font-size="12" fill="#0b0b0b" text-anchor="end">POST /api/documents/:id/search</text>
+<g><title>POST /api/documents/:id/search, p50: 686ms</title><path d="M258 274H473.12Q477.12 274 477.12 278V284Q477.12 288 473.12 288H258Z" fill="#2a78d6"/></g>
+<text x="483.12" y="285" font-size="10.5" fill="#52514e">686ms</text>
+<g><title>POST /api/documents/:id/search, p95: 1058ms</title><path d="M258 290H522.42Q526.42 290 526.42 294V300Q526.42 304 522.42 304H258Z" fill="#eb6834"/></g>
+<text x="532.42" y="301" font-size="10.5" fill="#52514e">1058ms</text>
+<text x="248" y="343" font-size="12" fill="#0b0b0b" text-anchor="end">GET /api/batches/:id</text>
+<g><title>GET /api/batches/:id, p50: 340ms</title><path d="M258 324H393.25Q397.25 324 397.25 328V334Q397.25 338 393.25 338H258Z" fill="#2a78d6"/></g>
+<text x="403.25" y="335" font-size="10.5" fill="#52514e">340ms</text>
+<g><title>GET /api/batches/:id, p95: 628ms</title><path d="M258 340H463.07Q467.07 340 467.07 344V350Q467.07 354 463.07 354H258Z" fill="#eb6834"/></g>
+<text x="473.07" y="351" font-size="10.5" fill="#52514e">628ms</text>
+<text x="248" y="393" font-size="12" fill="#0b0b0b" text-anchor="end">GET /api/documents/:id/redactions</text>
+<g><title>GET /api/documents/:id/redactions, p50: 341ms</title><path d="M258 374H393.58Q397.58 374 397.58 378V384Q397.58 388 393.58 388H258Z" fill="#2a78d6"/></g>
+<text x="403.58" y="385" font-size="10.5" fill="#52514e">341ms</text>
+<g><title>GET /api/documents/:id/redactions, p95: 539ms</title><path d="M258 390H445.68Q449.68 390 449.68 394V400Q449.68 404 445.68 404H258Z" fill="#eb6834"/></g>
+<text x="455.68" y="401" font-size="10.5" fill="#52514e">539ms</text>
+<text x="248" y="443" font-size="12" fill="#0b0b0b" text-anchor="end">DELETE /api/documents/:id</text>
+<g><title>DELETE /api/documents/:id, p50: 416ms</title><path d="M258 424H416.2Q420.2 424 420.2 428V434Q420.2 438 416.2 438H258Z" fill="#2a78d6"/></g>
+<text x="426.2" y="435" font-size="10.5" fill="#52514e">416ms</text>
+<g><title>DELETE /api/documents/:id, p95: 533ms</title><path d="M258 440H444.4Q448.4 440 448.4 444V450Q448.4 454 444.4 454H258Z" fill="#eb6834"/></g>
+<text x="454.4" y="451" font-size="10.5" fill="#52514e">533ms</text>
+<text x="28" y="508" font-size="11" fill="#898781">To the last byte, from the harness. Routes asked at least 20 times; log scale.</text>
+</svg>

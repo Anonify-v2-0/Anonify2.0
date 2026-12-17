@@ -1,0 +1,195 @@
+{
+  "kind": "anonify-load",
+  "version": 1,
+  "scenario": "read-heavy",
+  "startedAt": "2026-12-17T20:34:11.467Z",
+  "finishedAt": "2026-12-17T20:40:11.935Z",
+  "target": "https://<railway-web>.up.railway.app",
+  "commit": "06b4be8",
+  "harness": {
+    "host": "Mac.lan",
+    "cpus": 10,
+    "node": "v26.13.1"
+  },
+  "topology": {
+    "workers": 2,
+    "workerCpus": 2,
+    "workerMemory": "1g",
+    "labels": {
+      "platform": "railway-trial",
+      "image": "nabeelwasif/anonify2.0:1.19.3",
+      "region": "ams"
+    }
+  },
+  "options": {
+    "reviewers": 20,
+    "durationMs": 180000,
+    "warmupMs": 60000,
+    "thinkMs": 1000,
+    "readyTimeoutMs": 900000,
+    "batchSize": 6,
+    "documents": 200,
+    "windowMs": 60000,
+    "export": true,
+    "keep": false,
+    "sseSample": 0.25,
+    "termAt": 0.33,
+    "killAt": 0.66,
+    "recoveryTimeoutMs": 900000,
+    "formats": [
+      "pdf",
+      "scan",
+      "docx",
+      "xlsx",
+      "eml",
+      "image"
+    ]
+  },
+  "stub": {
+    "port": 4010,
+    "latencyMs": 800,
+    "rateLimitShare": 0.02,
+    "seed": 1,
+    "remote": true
+  },
+  "summary": {
+    "window": {
+      "from": "2026-12-17T20:36:40.603Z",
+      "seconds": 180
+    },
+    "documents": {
+      "started": 0,
+      "ready": 0,
+      "failed": 0,
+      "lost": 0,
+      "refusedAtReservation": 0,
+      "degradedAnalyses": 0,
+      "failures": {}
+    },
+    "throughput": {
+      "documentsPerMinute": 0,
+      "pagesPerMinute": 0,
+      "perWorker": {
+        "documentsPerMinute": 0,
+        "pagesPerMinute": 0
+      },
+      "drainSeconds": null
+    },
+    "byFormat": {},
+    "exportMs": {
+      "count": 0,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "sseLagMs": {
+      "count": 0,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "routes": {
+      "DELETE /api/documents/:id": {
+        "count": 60,
+        "p50": 416,
+        "p95": 533,
+        "p99": 1469,
+        "max": 1469
+      },
+      "GET /api/batches/:id": {
+        "count": 432,
+        "p50": 340,
+        "p95": 628,
+        "p99": 26123,
+        "max": 56174
+      },
+      "GET /api/documents": {
+        "count": 452,
+        "p50": 342,
+        "p95": 2382,
+        "p99": 24310,
+        "max": 35184
+      },
+      "GET /api/documents/:id/content?page": {
+        "count": 271,
+        "p50": 600,
+        "p95": 1077,
+        "p99": 46784,
+        "max": 61909
+      },
+      "GET /api/documents/:id/content?view=outline": {
+        "count": 430,
+        "p50": 614,
+        "p95": 1247,
+        "p99": 56578,
+        "max": 64830
+      },
+      "GET /api/documents/:id/redactions": {
+        "count": 417,
+        "p50": 341,
+        "p95": 539,
+        "p99": 11293,
+        "max": 57150
+      },
+      "POST /api/documents/:id/search": {
+        "count": 414,
+        "p50": 686,
+        "p95": 1058,
+        "p99": 15594,
+        "max": 68660
+      }
+    },
+    "httpFailures": {
+      "POST /api/documents/:id/search 502": 2,
+      "GET /api/batches/:id 502": 2,
+      "GET /api/documents/:id/content?page 502": 4,
+      "GET /api/documents/:id/content?view=outline 502": 9,
+      "GET /api/documents/:id/redactions 502": 3,
+      "GET /api/documents 502": 20
+    },
+    "throttled": {},
+    "errors": {
+      "POST /api/documents/:id/search 502": 2,
+      "GET /api/batches/:id 502": 2,
+      "GET /api/documents/:id/content?page 502": 4,
+      "GET /api/documents/:id/content?view=outline 502": 9,
+      "GET /api/documents/:id/redactions 502": 3,
+      "GET /api/documents 502": 20
+    },
+    "events": [],
+    "lost": []
+  },
+  "observation": {
+    "metrics": [
+      {
+        "source": "https://<railway-web>.up.railway.app/api/metrics",
+        "samples": 54,
+        "peak": {
+          "process_resident_memory_bytes": 868655104,
+          "nodejs_eventloop_lag_p99_seconds": 0.284164095,
+          "anonify_queue_jobs_ready": 58,
+          "anonify_queue_jobs_locked": 34,
+          "anonify_queue_oldest_ready_seconds": 85.361521,
+          "anonify_cpu_slots_in_use": 0,
+          "anonify_cpu_slots_waiting": 0,
+          "anonify_db_pool_total": 10,
+          "anonify_db_pool_waiting": 10
+        },
+        "last": {
+          "process_resident_memory_bytes": 441724928,
+          "nodejs_eventloop_lag_p99_seconds": 0.009797631,
+          "anonify_queue_jobs_ready": 0,
+          "anonify_queue_jobs_locked": 32,
+          "anonify_queue_oldest_ready_seconds": 0,
+          "anonify_cpu_slots_in_use": 0,
+          "anonify_cpu_slots_waiting": 0,
+          "anonify_db_pool_total": 1,
+          "anonify_db_pool_waiting": 0
+        }
+      }
+    ],
+    "containers": []
+  }
+}
